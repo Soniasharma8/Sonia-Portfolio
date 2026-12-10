@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>body{margin:0}</style>
+<title>Sonia Sharma</title>
+<meta name="claude:search" content="Personal portfolio website of Sonia Sharma, AR/VR trainer and full stack developer. Shows experience, web projects, skills, education and a LinkedIn link, with a rotatable 3D cube and red and cyan 3D glasses styling.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700;800&family=Inter:wght@400;600&display=swap">
+<style>
+/* layout: split hero with a 3D cube, then single column sections */
+:root{--bg:#160d1f;--panel:rgba(255,255,255,.055);--fg:#fbf3f8;--muted:#c9b6cf;--line:rgba(255,255,255,.13);--accent:#ff9ac1;--red:#ff5c8a;--cyan:#ffc371;
+--grad:linear-gradient(100deg,#ff6a9e,#ffb36b);--head:'Sora',system-ui,sans-serif;--body:'Inter',system-ui,sans-serif;color-scheme:dark}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--fg);font:16px/1.65 var(--body);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:960px;margin:0 auto;padding-block:20px 40px}
+h1,h2,h3{font-family:var(--head);line-height:1.15;margin:0;text-wrap:balance}
+a{color:var(--accent)} a:focus-visible,.stage:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
+nav{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between}
+nav b{font-family:var(--head)} nav div{display:flex;flex-wrap:wrap;gap:16px} nav a{color:var(--muted);text-decoration:none}
+.hero{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:32px;align-items:center;padding-block:64px}
+h1{font-size:clamp(2.4rem,7vw,4.2rem);text-shadow:-3px 0 color-mix(in srgb,var(--red) 55%,transparent),3px 0 color-mix(in srgb,var(--cyan) 55%,transparent)}
+.role{font:500 1.25rem var(--head);margin:12px 0}
+.hero p{color:var(--muted);max-width:52ch}
+.btn{display:inline-block;padding:10px 18px;border:2px solid var(--accent);border-radius:4px;text-decoration:none;font-weight:600;margin:8px 8px 0 0}
+.btn.main{background:var(--accent);color:var(--bg)}
+.stage{perspective:700px;height:260px;display:grid;place-items:center;cursor:grab;touch-action:none}
+.cube{width:150px;height:150px;position:relative;transform-style:preserve-3d;transform:rotateX(-22deg) rotateY(35deg)}
+.cube span{backface-visibility:hidden;position:absolute;inset:0;display:grid;place-items:center;font:700 1.6rem var(--head);border:2px solid var(--accent);background:color-mix(in srgb,var(--accent) 18%,var(--panel))}
+.cube span:nth-child(1){transform:translateZ(75px)}.cube span:nth-child(2){transform:rotateY(180deg) translateZ(75px)}
+.cube span:nth-child(3){transform:rotateY(90deg) translateZ(75px)}.cube span:nth-child(4){transform:rotateY(-90deg) translateZ(75px)}
+.cube span:nth-child(5){transform:rotateX(90deg) translateZ(75px)}.cube span:nth-child(6){transform:rotateX(-90deg) translateZ(75px)}
+.hint{text-align:center;color:var(--muted);font-size:.8rem}
+section{padding-block:32px;border-top:1px solid var(--line)}
+h2{font-size:1.7rem;margin-bottom:20px}
+.job{display:grid;grid-template-columns:170px minmax(0,1fr);gap:4px 24px;margin-bottom:22px}
+.job small{color:var(--muted);font-size:.9rem}.job p{margin:4px 0 0;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:18px}
+.card p{margin:8px 0;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:10px 0 0;list-style:none}
+.chips li{border:1px solid var(--line);background:var(--panel);border-radius:99px;padding:4px 12px;font-size:.9rem}
+@media (max-width:640px){.hero{grid-template-columns:1fr;padding-block:40px}.job{grid-template-columns:1fr}}
+body{background:radial-gradient(600px 420px at 85% 4%,rgba(255,106,158,.28),transparent 70%),radial-gradient(520px 420px at 0% 34%,rgba(255,179,107,.15),transparent 70%),radial-gradient(600px 500px at 100% 75%,rgba(150,90,255,.18),transparent 70%),var(--bg)}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;padding:10px 20px;border:1px solid var(--line);border-radius:28px;background:rgba(30,18,42,.85);backdrop-filter:blur(10px)}
+nav a:hover{color:var(--fg)}
+section{border-top:0;scroll-margin-top:90px}
+h1{text-shadow:none;font-weight:800;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+h2::after{content:"";display:block;width:56px;height:4px;margin-top:10px;border-radius:4px;background:var(--grad)}
+.btn{border-radius:99px;border-color:var(--accent);color:var(--fg);padding:11px 24px}
+.btn.main,button{background:var(--grad);color:#240f1c;border-color:transparent}
+.cube span{border-color:var(--accent);background:linear-gradient(135deg,#4a2250,#2a1638);border-radius:14px}
+.card,.job,form{background:var(--panel);border:1px solid var(--line);border-radius:18px}
+.job{padding:20px;margin-bottom:14px}
+.card{transition:transform .2s,border-color .2s}.card:hover{transform:translateY(-5px);border-color:var(--accent)}
+.chips li{padding:7px 16px}
+form{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;padding:24px}
+label{display:grid;gap:6px;font-weight:600;font-size:.9rem;min-width:0}
+.full{grid-column:1/-1}
+input,textarea{font:inherit;color:var(--fg);background:rgba(0,0,0,.25);border:1px solid var(--line);border-radius:12px;padding:11px 14px;width:100%;box-sizing:border-box}
+input:focus,textarea:focus,button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+button{font:600 1rem var(--body);border:0;border-radius:99px;padding:12px 28px;cursor:pointer;justify-self:start}
+button:disabled{opacity:.6;cursor:wait}
+.trap{position:absolute;left:-9999px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav><b>Sonia Sharma</b><div><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#education">Education</a><a href="#contact">Contact</a></div></nav>
+<header class="hero">
+<div>
+<h1>Sonia Sharma</h1>
+<div class="role">AR/VR Trainer &amp; Full Stack Developer</div>
+<p>I teach AR/VR to students of grades 5 to 9 at BCM Basant City, as a trainer with MBCIE. My background is in full stack web development, with an MCA from Guru Nanak Dev Engineering College.</p>
+<a class="btn main" href="#projects">See my projects</a><a class="btn" href="#contact">Contact me</a>
+</div>
+<div>
+<div class="stage" tabindex="0" aria-label="3D cube. Drag or use arrow keys to rotate."><div class="cube"><span>AR</span><span>VR</span><span>3D</span><span>JS</span><span>&lt;/&gt;</span><span>SS</span></div></div>
+<div class="hint">Drag the cube to rotate it</div>
+</div>
+</header>
+<section id="experience"><h2>Experience</h2>
+<div class="job"><small>April 2026 – Present</small><div><h3>Trainer, MBCIE</h3><p>Full-time role teaching AR/VR in schools.<br>BCM Basant City, grades 5 to 9 (October 2026 – present)<br>BCM School, Sector 32</p></div></div>
+<div class="job"><small>July 2025 – February 2026</small><div><h3>Full Stack Development Intern, Promatics Technologies</h3><p>Ludhiana. Worked on live projects with the MERN stack.</p></div></div>
+<div class="job"><small>January 2025 – June 2025</small><div><h3>Full Stack Intern, Hoping Minds</h3><p>Mohali. Learned full stack development.</p></div></div>
+</section>
+<section id="projects"><h2>Projects</h2><div class="grid">
+<div class="card"><h3>PHP 2.o</h3><p>A social work website that connects people and organisations to collaborate on community welfare projects.</p><a href="https://php2o.netlify.app/" target="_blank" rel="noopener">View project</a></div>
+<div class="card"><h3>BYF</h3><p>Website for the Bharat Youth Federation, focused on community welfare.</p><a href="https://byf.netlify.app/" target="_blank" rel="noopener">View project</a></div>
+<div class="card"><h3>Mamaearth Clone</h3><p>A skincare e-commerce site built with Next.js, with product listings, user login and a responsive design.</p><a href="https://mamaearth-clone-seven.vercel.app/" target="_blank" rel="noopener">View project</a></div>
+<div class="card"><h3>Baked Bliss</h3><p>A bakery website with a clean, easy-to-use design.</p><a href="https://bakedbliss.netlify.app/" target="_blank" rel="noopener">View project</a></div>
+<div class="card"><h3>Bharat Go</h3><p>A task management app with user authentication and real-time updates.</p></div>
+</div></section>
+<section id="skills"><h2>Skills</h2>
+<h3>Web development</h3><ul class="chips"><li>React.js</li><li>Next.js</li><li>JavaScript (ES6+)</li><li>HTML5</li><li>CSS3</li><li>Tailwind CSS</li><li>Git &amp; GitHub</li><li>Node.js (basics)</li></ul>
+<h3 style="margin-top:22px">AR/VR tools I am building skills in</h3><ul class="chips"><li>CoSpaces Edu</li><li>Blender</li><li>Unity</li><li>Snap Lens Studio</li></ul>
+</section>
+<section id="education"><h2>Education</h2>
+<div class="job"><small>2025</small><div><h3>MCA, 83%</h3><p>Guru Nanak Dev Engineering College</p></div></div>
+<div class="job"><small>2023</small><div><h3>BCA, 82.46%</h3><p>Govt. College for Girls, Ludhiana</p></div></div>
+<div class="job"><small>2020</small><div><h3>Senior Secondary (Arts), 82.44%</h3><p>S D Girls Sen. Sec. School</p></div></div>
+</section>
+<section id="contact"><h2>Let's talk</h2>
+<form id="cf">
+<label>Name<input id="f-name" name="name" required maxlength="80" autocomplete="name"></label>
+<label>Email<input id="f-email" name="email" type="email" required maxlength="120" autocomplete="email"></label>
+<label class="full">Subject<input id="f-subject" name="subject" maxlength="120"></label>
+<label class="full">Message<textarea id="f-message" name="message" rows="5" required maxlength="2000"></textarea></label>
+<input class="trap" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+<button class="full" type="submit">Send message</button>
+<div class="full" id="status" role="status"></div>
+</form>
+<p>Based in Ludhiana · <a href="https://www.linkedin.com/in/sonia-08-sharma" target="_blank" rel="noopener">linkedin.com/in/sonia-08-sharma</a></p></section>
+</div>
+<script>
+(()=>{const s=document.querySelector('.stage'),c=s.firstElementChild;let x=-22,y=35,p=null;
+const d=()=>c.style.transform=`rotateX(${x}deg) rotateY(${y}deg)`;
+s.onpointerdown=e=>{p=e;s.setPointerCapture(e.pointerId)};s.onpointerup=s.onpointercancel=()=>p=null;
+s.onpointermove=e=>{if(!p)return;y+=(e.clientX-p.clientX)*.6;x-=(e.clientY-p.clientY)*.6;p=e;d()};
+s.onkeydown=e=>{const k={ArrowLeft:[0,-15],ArrowRight:[0,15],ArrowUp:[15,0],ArrowDown:[-15,0]}[e.key];if(k){e.preventDefault();x+=k[0];y+=k[1];d()}};})();
+
+// Paste your Google Apps Script web app URL between the quotes
+const SHEET_URL='https://script.google.com/macros/s/AKfycbw7zOceFky9KpigNE1aLOq49Ih4kR1jhJXjkCVaFmdUKnaAESQ24o-ZNGvylLENSYjS-Q/exec';
+const f=document.getElementById('cf'),st=document.getElementById('status'),bt=f.querySelector('button');
+f.addEventListener('submit',async e=>{e.preventDefault();
+if(!SHEET_URL){st.textContent='This form is not connected yet, so your message was not sent. Please use the LinkedIn link below.';return}
+bt.disabled=true;st.textContent='Sending…';
+try{const r=await fetch(SHEET_URL,{method:'POST',body:new URLSearchParams(new FormData(f))});
+const j=await r.json();if(!j.ok)throw 0;f.reset();st.textContent='Thank you! Your message has been sent.'}
+catch(_){st.textContent='Message could not be sent. Please try again or use LinkedIn.'}
+bt.disabled=false});
+</script>
+</body>
+</html>
